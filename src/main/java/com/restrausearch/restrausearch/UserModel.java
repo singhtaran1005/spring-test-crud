@@ -1,49 +1,24 @@
 package com.restrausearch.restrausearch;
 
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
+import jakarta.persistence.Column;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+import lombok.AllArgsConstructor;
+
+@Entity
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
 public class UserModel {
 
+        @Id
         private String id;
+        @Column(name = "user_name")
         private String user;
         private String email;
         private Long phone;
 
 
-    public String getId() {
-        return id;
-    }
-
-    public UserModel(String id, String user, String email, Long phone) {
-        this.id = id;
-        this.user = user;
-        this.email = email;
-        this.phone = phone;
-    }
-
-    public void setId(String id) {
-        this.id = id;
-    }
-
-    public String getUser() {
-        return user;
-    }
-
-    public void setUser(String user) {
-        this.user = user;
-    }
-
-    public String getEmail() {
-        return email;
-    }
-
-    public void setEmail(String email) {
-        this.email = email;
-    }
-
-    public Long getPhone() {
-        return phone;
-    }
-
-    public void setPhone(Long phone) {
-        this.phone = phone;
-    }
 }

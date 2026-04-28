@@ -41,6 +41,7 @@ This is a backend service built with Spring Boot to handle restaurant search fun
 4. **Access the application**:
    - The application will start on `http://localhost:8080`
    - API documentation (Swagger UI) can be accessed at `http://localhost:8080/swagger-ui.html`
+   - H2 Database Console can be accessed at `http://localhost:8080/h2-console` (JDBC URL: `jdbc:h2:mem:testdb`, Username: `sa`, Password: empty)
 
 ## API Endpoints
 
@@ -58,6 +59,47 @@ Run tests with:
 ```
 ./mvnw test
 ```
+
+## Docker Setup
+
+### Prerequisites for Docker
+
+- Docker installed and running
+- Docker Compose (optional, for easier management)
+
+### Build Docker Image
+
+To build the Docker image:
+```
+docker build -t restrausearch:latest .
+```
+
+### Run with Docker
+
+**Using Docker directly:**
+```
+docker run -p 8080:8080 restrausearch:latest
+```
+
+**Using Docker Compose:**
+```
+docker-compose up --build
+```
+
+To stop the container:
+```
+docker-compose down
+```
+
+### Access the Application in Docker
+
+Once running in Docker, access the application at:
+- **Application**: `http://localhost:8080`
+- **API Documentation**: `http://localhost:8080/swagger-ui.html`
+- **H2 Console**: `http://localhost:8080/h2-console`
+  - JDBC URL: `jdbc:h2:mem:testdb`
+  - Username: `sa`
+  - Password: (empty)
 
 ## Contributing
 

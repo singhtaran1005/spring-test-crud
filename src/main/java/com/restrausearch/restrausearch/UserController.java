@@ -1,6 +1,7 @@
 package com.restrausearch.restrausearch;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -25,7 +26,6 @@ public class UserController {
         return "Hello world";
     }
 
-
     @Autowired
     private UserService userService;
 
@@ -33,22 +33,22 @@ public class UserController {
 //    Controller -> Service -> Repository
     @GetMapping("/getAllUsers")
     public List<UserModel> getAllUsers() {
-        return userService.getAllTopics();
+        return userService.getAllUsers();
     }
 
     @PostMapping("/addUser")
     public void addTopic(@RequestBody UserModel topic) {
-        userService.addTopic(topic);
+        userService.addUser(topic);
     }
 
     @PutMapping("/update/user/{id}")
     public void updateTopic(@RequestBody UserModel topic, @PathVariable String id) {
-        userService.updateTopic(id, topic);
+        userService.updateUser(id, topic);
     }
 
     @DeleteMapping("/delete/user/{id}")
     public void deleteTopic(@PathVariable String id) {
-        userService.deleteTopic(id);
+        userService.deleteUser(id);
     }
 
 
